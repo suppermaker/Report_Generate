@@ -1,15 +1,15 @@
 # Deploy Environment
 
-这个目录用于启动 ReportGenerate 的本地或部署依赖环境。
+This directory is used to start local or deployment dependencies for ReportGenerate.
 
 ## Services
 
-- MySQL: 业务元数据存储
-- Redis: 缓存、分布式锁、轻量任务队列
-- MinIO: 模板、参考文档、生成报告和预览文件对象存储
-- MinIO Init: 自动创建默认 bucket
+- MySQL: business metadata storage
+- Redis: cache, distributed lock, lightweight queue
+- MinIO: object storage for templates, references, generated reports, and preview files
+- MinIO Init: creates the default bucket
 
-MyBatis 是应用内的 Java 持久层框架，不是独立运行的 Docker 服务，因此不在 Compose 中单独启动。
+MyBatis is the Java persistence framework inside the application, not an independent Docker service.
 
 ## Usage
 
@@ -19,19 +19,19 @@ cp .env.example .env
 docker compose --env-file .env -f docker-compose-env.yml up -d
 ```
 
-查看服务状态：
+Check services:
 
 ```bash
 docker compose --env-file .env -f docker-compose-env.yml ps
 ```
 
-停止服务：
+Stop services:
 
 ```bash
 docker compose --env-file .env -f docker-compose-env.yml down
 ```
 
-停止并删除数据卷：
+Stop services and remove volumes:
 
 ```bash
 docker compose --env-file .env -f docker-compose-env.yml down -v
@@ -39,7 +39,7 @@ docker compose --env-file .env -f docker-compose-env.yml down -v
 
 ## Application Environment
 
-应用启动时可使用以下配置连接 Compose 环境：
+Use these variables when the application connects to the Compose environment:
 
 ```bash
 export DB_URL='jdbc:mysql://localhost:3306/report_generate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai'
@@ -59,3 +59,17 @@ MinIO Console:
 http://localhost:9001
 ```
 
+## First Phase Modules
+
+The repository now includes the first-phase foundation for file, MyBatis, Redis, and template modules:
+
+- MyBatis: XML mapper path is `classpath*:mapper/**/*.xml`; pagination uses PageHelper.
+- MySQL init script: `deploy/mysql/init/01_file_template_schema.sql`, including `file_object`, `template`, and `template_variable`.
+- Redis key prefix: all keys use `dgp:`; the reserved report generation queue key is `dgp:queue:generate-task`.
+- File APIs implemented from the interface document: `POST /api/files`, `GET /api/files/{fileId}`, `GET /api/files/{fileId}/access-url`, `DELETE /api/files/{fileId}`.
+- Template APIs implemented from the interface document: `POST /api/templates`, `GET /api/templates`, `GET /api/templates/{templateId}`, `GET /api/templates/{templateId}/variables`, `POST /api/templates/{templateId}/enable`, `POST /api/templates/{templateId}/disable`.
+- File storage: file content is stored in MinIO, MySQL only stores metadata. Download and preview access must use backend-generated presigned URLs; MinIO real URLs are not exposed directly.
+- Delete policy: public file delete only logically deletes metadata. Physical MinIO object cleanup is kept as an internal compensation capability for failed upload/template creation flows and can later be moved to a scheduled cleanup task.
+- Template storage path: `templates/{reportType}/{templateId}/{versionNo}/{filename}`.
+- Template variable parsing supports only `${variable}` and `{{variable}}` placeholders in `.docx` files for this phase.
+- Deferred template APIs: manual variable update, template download URL, preview URL, and structure query are left for later render/preview tasks.

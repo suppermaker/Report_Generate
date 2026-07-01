@@ -1,17 +1,50 @@
+﻿# IDE metadata
 .idea/
 .vscode/
 *.iml
 
+# Build outputs
+/target/
 target/
 out/
 build/
 
-.DS_Store
-Thumbs.db
+# Maven wrapper/cache
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/.mvn-enterprise/
 
+# Runtime logs
 *.log
 logs/
 
+# Local environment and secrets
 .env
 .env.*
 !.env.example
+application-local.yml
+application-local.yaml
+application-*.local.yml
+application-*.local.yaml
+
+# Temporary/generated files
+.tmp*/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Dependency folders from local tools
+node_modules/
+.pnpm-store/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Office lock files
+~$*
+
+# Project documents
+/doc/

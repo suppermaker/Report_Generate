@@ -2,9 +2,9 @@ spring:
   application:
     name: report-generate
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/report_generate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    url: ${DB_URL:jdbc:mysql://localhost:3307/report_generate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:report}
+    password: ${DB_PASSWORD:report}
     driver-class-name: com.mysql.cj.jdbc.Driver
   data:
     redis:
@@ -19,6 +19,11 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
 
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
 management:
   endpoints:
     web:
@@ -26,6 +31,15 @@ management:
         include: health,info
 
 app:
+  file:
+    max-size: ${FILE_MAX_SIZE:52428800}
+    allowed-extensions:
+      - docx
+      - pdf
+      - txt
+      - md
+      - doc
+      - markdown
   storage:
     minio:
       endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
