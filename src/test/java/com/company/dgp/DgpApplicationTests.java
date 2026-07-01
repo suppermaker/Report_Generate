@@ -2,6 +2,8 @@ package com.company.dgp;
 
 import com.company.dgp.file.infra.StorageAdapter;
 import com.company.dgp.file.mapper.FileObjectMapper;
+import com.company.dgp.report.mapper.ReportMapper;
+import com.company.dgp.report.mapper.ReportVersionMapper;
 import com.company.dgp.template.mapper.TemplateMapper;
 import com.company.dgp.template.mapper.TemplateVariableMapper;
 import org.junit.jupiter.api.Test;
@@ -22,6 +24,12 @@ class DgpApplicationTests {
 
     @MockBean
     private TemplateVariableMapper templateVariableMapper;
+
+    @MockBean
+    private ReportMapper reportMapper;
+
+    @MockBean
+    private ReportVersionMapper reportVersionMapper;
 
     @MockBean
     private StorageAdapter storageAdapter;

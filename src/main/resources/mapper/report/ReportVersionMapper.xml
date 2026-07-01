@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.dgp.report.mapper.ReportVersionMapper">
+
+    <resultMap id="ReportVersionResultMap" type="com.company.dgp.report.domain.ReportVersion">
+        <id property="id" column="id"/>
+        <result property="reportId" column="report_id"/>
+        <result property="versionNo" column="version_no"/>
+        <result property="status" column="status"/>
+        <result property="generateTaskId" column="generate_task_id"/>
+        <result property="projectId" column="project_id"/>
+        <result property="templateId" column="template_id"/>
+        <result property="templateVersionNo" column="template_version_no"/>
+        <result property="generateParamsJson" column="generate_params_json"/>
+        <result property="wordFileId" column="word_file_id"/>
+        <result property="pdfFileId" column="pdf_file_id"/>
+        <result property="markdownFileId" column="markdown_file_id"/>
+        <result property="previewFileId" column="preview_file_id"/>
+        <result property="failureReason" column="failure_reason"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deleted" column="deleted"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, report_id, version_no, status, generate_task_id, project_id,
+        template_id, template_version_no, generate_params_json, word_file_id,
+        pdf_file_id, markdown_file_id, preview_file_id, failure_reason,
+        created_by, updated_by, created_at, updated_at, deleted
+    </sql>
+
+    <select id="selectById" resultMap="ReportVersionResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM report_version
+        WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <select id="selectByReportId" resultMap="ReportVersionResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM report_version
+        WHERE report_id = #{reportId}
+          AND deleted = 0
+        ORDER BY created_at DESC, id DESC
+    </select>
+
+    <update id="logicalDeleteByReportId">
+        UPDATE report_version
+        SET deleted = 1,
+            status = 'DELETED',
+            updated_by = #{updatedBy}
+        WHERE report_id = #{reportId}
+          AND deleted = 0
+    </update>
+</mapper>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.dgp.report.mapper.ReportMapper">
+
+    <resultMap id="ReportResultMap" type="com.company.dgp.report.domain.Report">
+        <id property="id" column="id"/>
+        <result property="reportCode" column="report_code"/>
+        <result property="reportName" column="report_name"/>
+        <result property="reportType" column="report_type"/>
+        <result property="projectId" column="project_id"/>
+        <result property="templateId" column="template_id"/>
+        <result property="currentVersionId" column="current_version_id"/>
+        <result property="status" column="status"/>
+        <result property="description" column="description"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deleted" column="deleted"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, report_code, report_name, report_type, project_id, template_id,
+        current_version_id, status, description, created_by, updated_by,
+        created_at, updated_at, deleted
+    </sql>
+
+    <select id="selectById" resultMap="ReportResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM report
+        WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <select id="selectByCondition" resultMap="ReportResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM report
+        WHERE deleted = 0
+        <if test="reportType != null and reportType != ''">
+            AND report_type = #{reportType}
+        </if>
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        <if test="createdBy != null">
+            AND created_by = #{createdBy}
+        </if>
+        <if test="startTime != null">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND created_at &lt;= #{endTime}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                report_code LIKE CONCAT('%', #{keyword}, '%')
+                OR report_name LIKE CONCAT('%', #{keyword}, '%')
+                OR description LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+        ORDER BY created_at DESC, id DESC
+    </select>
+
+    <update id="logicalDelete">
+        UPDATE report
+        SET deleted = 1,
+            status = 'DELETED',
+            updated_by = #{updatedBy}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+</mapper>
