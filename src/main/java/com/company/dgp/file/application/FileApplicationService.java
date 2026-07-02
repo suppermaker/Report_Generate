@@ -27,6 +27,14 @@ import java.util.UUID;
 @Service
 public class FileApplicationService implements FileFacade {
 
+    private static final Set<String> VALID_BIZ_TYPES = Set.of(
+            FileBizType.TEMPLATE,
+            FileBizType.REFERENCE,
+            FileBizType.REPORT,
+            FileBizType.PREVIEW,
+            FileBizType.OTHER
+    );
+
     private final FileObjectRepository fileObjectRepository;
     private final StorageAdapter storageAdapter;
     private final FileUploadProperties fileUploadProperties;
@@ -133,10 +141,11 @@ public class FileApplicationService implements FileFacade {
         if (command.originalFilename() == null || command.originalFilename().isBlank()) {
             throw new BusinessException(4001, "original filename is required");
         }
+        validateSafeFilename(command.originalFilename());
         if (requireObjectName && (command.objectName() == null || command.objectName().isBlank())) {
             throw new BusinessException(4001, "object name is required");
         }
-        if (!validBizTypes().contains(command.bizType())) {
+        if (!VALID_BIZ_TYPES.contains(command.bizType())) {
             throw new BusinessException(4001, "file biz type is invalid");
         }
         if (command.fileSize() <= 0) {
@@ -149,16 +158,6 @@ public class FileApplicationService implements FileFacade {
         if (!fileUploadProperties.getAllowedExtensions().contains(fileExt)) {
             throw new BusinessException(4001, "file extension is not allowed");
         }
-    }
-
-    private Set<String> validBizTypes() {
-        return Set.of(
-                FileBizType.TEMPLATE,
-                FileBizType.REFERENCE,
-                FileBizType.REPORT,
-                FileBizType.PREVIEW,
-                FileBizType.OTHER
-        );
     }
 
     private byte[] readAllBytes(FileUploadCommand command) {
@@ -189,6 +188,12 @@ public class FileApplicationService implements FileFacade {
             return "templates/%s/%s/%s".formatted(nullableSegment(command.bizId()), fileCode, filename);
         }
         return "files/%s/%s".formatted(fileCode, filename);
+    }
+
+    private void validateSafeFilename(String filename) {
+        if (filename.contains("/") || filename.contains("\\") || filename.contains("..")) {
+            throw new BusinessException(4001, "original filename is invalid");
+        }
     }
 
     private String nullableSegment(Object value) {

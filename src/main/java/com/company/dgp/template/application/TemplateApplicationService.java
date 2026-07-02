@@ -9,6 +9,7 @@ import com.company.dgp.file.dto.FileUploadCommand;
 import com.company.dgp.template.domain.Template;
 import com.company.dgp.template.domain.TemplateStatus;
 import com.company.dgp.template.domain.TemplateVariable;
+import com.company.dgp.template.dto.TemplateAccessUrlResponse;
 import com.company.dgp.template.dto.TemplateCreateCommand;
 import com.company.dgp.template.dto.TemplateResponse;
 import com.company.dgp.template.dto.TemplateVariableUpdateRequest;
@@ -24,9 +25,12 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Duration;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class TemplateApplicationService implements TemplateFacade {
@@ -99,9 +103,8 @@ public class TemplateApplicationService implements TemplateFacade {
 
     @Override
     public List<TemplateResponse> listTemplates(String reportType, String status) {
-        return templateRepository.findByCondition(reportType, status, null).stream()
-                .map(template -> toResponse(template, templateRepository.findVariables(template.getId())))
-                .toList();
+        List<Template> templates = templateRepository.findByCondition(reportType, status, null);
+        return toResponses(templates);
     }
 
     @Override
@@ -109,10 +112,7 @@ public class TemplateApplicationService implements TemplateFacade {
         PageHelper.startPage(pageNum, pageSize);
         List<Template> templates = templateRepository.findByCondition(reportType, status, keyword);
         PageInfo<Template> pageInfo = new PageInfo<>(templates);
-        List<TemplateResponse> records = templates.stream()
-                .map(template -> toResponse(template, templateRepository.findVariables(template.getId())))
-                .toList();
-        return PageResult.of(records, pageInfo.getTotal(), pageNum, pageSize);
+        return PageResult.of(toResponses(templates), pageInfo.getTotal(), pageNum, pageSize);
     }
 
     @Override
@@ -138,17 +138,26 @@ public class TemplateApplicationService implements TemplateFacade {
     }
 
     @Override
-    public String generateDownloadUrl(Long templateId, int expireSeconds) {
+    public TemplateAccessUrlResponse generateDownloadUrl(Long templateId, int expireSeconds) {
         Template template = findTemplate(templateId);
         if (template.getFileId() == null) {
             throw new BusinessException(4043, "template file not found");
         }
-        return fileFacade.generateDownloadUrl(template.getFileId(), Duration.ofSeconds(expireSeconds));
+        String url = fileFacade.generateDownloadUrl(template.getFileId(), Duration.ofSeconds(expireSeconds));
+        return new TemplateAccessUrlResponse(
+                url,
+                expireSeconds,
+                "DOWNLOAD",
+                OffsetDateTime.now().plusSeconds(expireSeconds)
+        );
     }
 
     @Override
     public void enable(Long templateId, Long updatedBy) {
-        findTemplate(templateId);
+        Template template = findTemplate(templateId);
+        if (template.getFileId() == null) {
+            throw new BusinessException(4043, "template file not found");
+        }
         templateRepository.updateStatus(templateId, TemplateStatus.ENABLED, updatedBy);
     }
 
@@ -245,6 +254,21 @@ public class TemplateApplicationService implements TemplateFacade {
         return TemplateResponse.from(template, variables.stream()
                 .map(TemplateVariableResponse::from)
                 .toList());
+    }
+
+    private List<TemplateResponse> toResponses(List<Template> templates) {
+        if (templates.isEmpty()) {
+            return List.of();
+        }
+        List<Long> templateIds = templates.stream()
+                .map(Template::getId)
+                .toList();
+        Map<Long, List<TemplateVariable>> variablesByTemplateId = templateRepository.findVariablesByTemplateIds(templateIds)
+                .stream()
+                .collect(Collectors.groupingBy(TemplateVariable::getTemplateId));
+        return templates.stream()
+                .map(template -> toResponse(template, variablesByTemplateId.getOrDefault(template.getId(), List.of())))
+                .toList();
     }
 
     private String buildTemplateObjectName(String reportType, Long templateId, String versionNo, String filename) {

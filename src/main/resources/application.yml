@@ -6,6 +6,10 @@ spring:
     username: ${DB_USERNAME:report}
     password: ${DB_PASSWORD:report}
     driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
   data:
     redis:
       host: ${REDIS_HOST:localhost}

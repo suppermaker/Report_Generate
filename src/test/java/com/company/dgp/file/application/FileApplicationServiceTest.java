@@ -138,6 +138,55 @@ class FileApplicationServiceTest {
     }
 
     @Test
+    void uploadRejectsUnsafeFilename() {
+        FileApplicationService service = new FileApplicationService(
+                mock(FileObjectRepository.class),
+                mock(StorageAdapter.class),
+                new FileUploadProperties()
+        );
+
+        assertThatThrownBy(() -> service.upload(new FileUploadCommand(
+                "TEMPLATE",
+                null,
+                "../demo.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                3,
+                new ByteArrayInputStream(new byte[]{1, 2, 3}),
+                1L,
+                null
+        ))).hasMessage("original filename is invalid");
+    }
+
+    @Test
+    void uploadBuildsDefaultObjectNameWithSafeFilename() {
+        FileObjectRepository repository = mock(FileObjectRepository.class);
+        StorageAdapter storageAdapter = mock(StorageAdapter.class);
+        when(storageAdapter.bucketName()).thenReturn("report-generate");
+        when(repository.save(any(FileObject.class))).thenAnswer(invocation -> {
+            FileObject fileObject = invocation.getArgument(0);
+            fileObject.setId(10L);
+            return fileObject;
+        });
+
+        FileApplicationService service = new FileApplicationService(repository, storageAdapter, new FileUploadProperties());
+
+        service.upload(new FileUploadCommand(
+                "REPORT",
+                20L,
+                "demo.pdf",
+                "application/pdf",
+                3,
+                new ByteArrayInputStream(new byte[]{1, 2, 3}),
+                1L,
+                null
+        ));
+
+        org.mockito.ArgumentCaptor<StorageObject> objectCaptor = org.mockito.ArgumentCaptor.forClass(StorageObject.class);
+        verify(storageAdapter).upload(objectCaptor.capture());
+        assertThat(objectCaptor.getValue().objectName()).startsWith("reports/20/F").endsWith("/demo.pdf");
+    }
+
+    @Test
     void deleteOnlyUpdatesMetadataStatus() {
         FileObject fileObject = new FileObject();
         fileObject.setId(10L);

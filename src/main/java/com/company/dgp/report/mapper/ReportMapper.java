@@ -9,6 +9,8 @@ import java.util.List;
 
 public interface ReportMapper extends DgpMapper {
 
+    int insert(Report report);
+
     Report selectById(@Param("id") Long id);
 
     List<Report> selectByCondition(
@@ -19,6 +21,10 @@ public interface ReportMapper extends DgpMapper {
             @Param("endTime") LocalDateTime endTime,
             @Param("keyword") String keyword
     );
+
+    int updateCurrentVersion(@Param("id") Long id, @Param("currentVersionId") Long currentVersionId, @Param("updatedBy") Long updatedBy);
+
+    int updateStatus(@Param("id") Long id, @Param("status") String status, @Param("updatedBy") Long updatedBy);
 
     int logicalDelete(@Param("id") Long id, @Param("updatedBy") Long updatedBy);
 }

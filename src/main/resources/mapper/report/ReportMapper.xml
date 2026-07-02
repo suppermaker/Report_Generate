@@ -27,6 +27,24 @@
         created_at, updated_at, deleted
     </sql>
 
+    <insert id="insert" parameterType="com.company.dgp.report.domain.Report" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO report
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            report_code, report_name, report_type,
+            <if test="projectId != null">project_id,</if>
+            <if test="templateId != null">template_id,</if>
+            <if test="currentVersionId != null">current_version_id,</if>
+            status, description, created_by, updated_by, deleted
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            #{reportCode}, #{reportName}, #{reportType},
+            <if test="projectId != null">#{projectId},</if>
+            <if test="templateId != null">#{templateId},</if>
+            <if test="currentVersionId != null">#{currentVersionId},</if>
+            #{status}, #{description}, #{createdBy}, #{updatedBy}, 0
+        </trim>
+    </insert>
+
     <select id="selectById" resultMap="ReportResultMap">
         SELECT <include refid="BaseColumns"/>
         FROM report
@@ -61,6 +79,20 @@
         </if>
         ORDER BY created_at DESC, id DESC
     </select>
+
+    <update id="updateCurrentVersion">
+        UPDATE report
+        SET current_version_id = #{currentVersionId},
+            updated_by = #{updatedBy}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="updateStatus">
+        UPDATE report
+        SET status = #{status},
+            updated_by = #{updatedBy}
+        WHERE id = #{id} AND deleted = 0
+    </update>
 
     <update id="logicalDelete">
         UPDATE report

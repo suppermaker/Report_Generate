@@ -7,7 +7,9 @@ import com.company.dgp.common.exception.BusinessException;
 import com.company.dgp.common.result.PageResult;
 import com.company.dgp.template.domain.Template;
 import com.company.dgp.template.domain.TemplateStatus;
+import com.company.dgp.template.domain.TemplateVariable;
 import com.company.dgp.template.dto.TemplateCreateCommand;
+import com.company.dgp.template.dto.TemplateAccessUrlResponse;
 import com.company.dgp.template.dto.TemplateResponse;
 import com.company.dgp.template.dto.TemplateVariableUpdateRequest;
 import com.company.dgp.template.parser.TemplateVariableParser;
@@ -70,6 +72,7 @@ class TemplateApplicationServiceTest {
 
         TemplateRepository repository = mock(TemplateRepository.class);
         when(repository.findByCondition("CRYPTO", TemplateStatus.ENABLED, "demo")).thenReturn(List.of(template));
+        when(repository.findVariablesByTemplateIds(List.of(20L))).thenReturn(List.of(templateVariable(20L, "projectName")));
 
         TemplateApplicationService service = new TemplateApplicationService(
                 repository,
@@ -81,13 +84,16 @@ class TemplateApplicationServiceTest {
 
         assertThat(response.records()).hasSize(1);
         assertThat(response.records().get(0).templateCode()).isEqualTo("TPL001");
+        assertThat(response.records().get(0).variables()).extracting("variableCode").containsExactly("projectName");
         verify(repository).findByCondition("CRYPTO", TemplateStatus.ENABLED, "demo");
+        verify(repository).findVariablesByTemplateIds(List.of(20L));
     }
 
     @Test
     void enableUpdatesTemplateStatus() {
         Template template = new Template();
         template.setId(20L);
+        template.setFileId(10L);
 
         TemplateRepository repository = mock(TemplateRepository.class);
         when(repository.findById(20L)).thenReturn(Optional.of(template));
@@ -101,6 +107,26 @@ class TemplateApplicationServiceTest {
         service.enable(20L, 1L);
 
         verify(repository).updateStatus(20L, TemplateStatus.ENABLED, 1L);
+    }
+
+    @Test
+    void enableTemplateWithoutFileThrowsBusinessException() {
+        Template template = new Template();
+        template.setId(20L);
+
+        TemplateRepository repository = mock(TemplateRepository.class);
+        when(repository.findById(20L)).thenReturn(Optional.of(template));
+
+        TemplateApplicationService service = new TemplateApplicationService(
+                repository,
+                inputStream -> List.of(),
+                mock(FileFacade.class)
+        );
+
+        assertThatThrownBy(() -> service.enable(20L, 1L))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("template file not found");
+        verify(repository, never()).updateStatus(any(), any(), any());
     }
 
     @Test
@@ -151,7 +177,11 @@ class TemplateApplicationServiceTest {
                 fileFacade
         );
 
-        assertThat(service.generateDownloadUrl(20L, 600)).isEqualTo("http://signed-url");
+        TemplateAccessUrlResponse response = service.generateDownloadUrl(20L, 600);
+
+        assertThat(response.url()).isEqualTo("http://signed-url");
+        assertThat(response.expireSeconds()).isEqualTo(600);
+        assertThat(response.usage()).isEqualTo("DOWNLOAD");
     }
 
     @Test
@@ -291,5 +321,16 @@ class TemplateApplicationServiceTest {
                 null,
                 "ACTIVE"
         );
+    }
+
+    private TemplateVariable templateVariable(Long templateId, String variableCode) {
+        TemplateVariable variable = new TemplateVariable();
+        variable.setTemplateId(templateId);
+        variable.setVariableCode(variableCode);
+        variable.setVariableName(variableCode);
+        variable.setVariableType("TEXT");
+        variable.setRequired(false);
+        variable.setSortNo(1);
+        return variable;
     }
 }

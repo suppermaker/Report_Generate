@@ -41,6 +41,18 @@
         ORDER BY sort_no ASC, id ASC
     </select>
 
+    <select id="selectByTemplateIds" resultMap="TemplateVariableResultMap">
+        SELECT id, template_id, variable_code, variable_name, variable_type, required,
+               default_value, options_json, description, sort_no, created_at, updated_at, deleted
+        FROM template_variable
+        WHERE deleted = 0
+          AND template_id IN
+          <foreach collection="templateIds" item="templateId" open="(" separator="," close=")">
+              #{templateId}
+          </foreach>
+        ORDER BY template_id ASC, sort_no ASC, id ASC
+    </select>
+
     <delete id="logicalDeleteByTemplateId">
         DELETE FROM template_variable
         WHERE template_id = #{templateId}

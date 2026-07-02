@@ -3,8 +3,13 @@ package com.company.dgp.report.application;
 import com.company.dgp.common.exception.BusinessException;
 import com.company.dgp.file.application.FileFacade;
 import com.company.dgp.report.domain.Report;
+import com.company.dgp.report.domain.ReportStatus;
 import com.company.dgp.report.domain.ReportVersion;
 import com.company.dgp.report.dto.ReportAccessUrlResponse;
+import com.company.dgp.report.dto.ReportCreateCommand;
+import com.company.dgp.report.dto.ReportDetailResponse;
+import com.company.dgp.report.dto.ReportVersionCreateCommand;
+import com.company.dgp.report.dto.ReportVersionFilesCommand;
 import com.company.dgp.report.repository.ReportRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.any;
 
 class ReportApplicationServiceTest {
 
@@ -30,6 +36,75 @@ class ReportApplicationServiceTest {
         reportRepository = mock(ReportRepository.class);
         fileFacade = mock(FileFacade.class);
         service = new ReportApplicationService(reportRepository, fileFacade);
+    }
+
+    @Test
+    void createDraftReportCreatesReportAndInitialVersion() {
+        when(reportRepository.save(any(Report.class))).thenAnswer(invocation -> {
+            Report report = invocation.getArgument(0);
+            report.setId(1L);
+            return report;
+        });
+        when(reportRepository.saveVersion(any(ReportVersion.class))).thenAnswer(invocation -> {
+            ReportVersion version = invocation.getArgument(0);
+            version.setId(2L);
+            return version;
+        });
+
+        ReportDetailResponse response = service.createDraftReport(new ReportCreateCommand(
+                "R001",
+                "demo",
+                "CRYPTO",
+                3L,
+                4L,
+                "1.0",
+                "1.0",
+                "{\"foo\":\"bar\"}",
+                "description",
+                99L
+        ));
+
+        assertThat(response.report().id()).isEqualTo(1L);
+        assertThat(response.report().currentVersionId()).isEqualTo(2L);
+        assertThat(response.currentVersion().status()).isEqualTo(ReportStatus.DRAFT);
+        verify(reportRepository).updateCurrentVersion(1L, 2L, 99L);
+    }
+
+    @Test
+    void createVersionCreatesNewVersionAndSetsCurrentVersion() {
+        when(reportRepository.findById(1L)).thenReturn(Optional.of(report()));
+        when(reportRepository.saveVersion(any(ReportVersion.class))).thenAnswer(invocation -> {
+            ReportVersion version = invocation.getArgument(0);
+            version.setId(3L);
+            return version;
+        });
+
+        assertThat(service.createVersion(new ReportVersionCreateCommand(
+                1L,
+                "2.0",
+                3L,
+                4L,
+                "1.0",
+                "{}",
+                99L
+        )).id()).isEqualTo(3L);
+        verify(reportRepository).updateCurrentVersion(1L, 3L, 99L);
+    }
+
+    @Test
+    void createDraftReportRejectsMissingReportName() {
+        assertThatThrownBy(() -> service.createDraftReport(new ReportCreateCommand(
+                null,
+                "",
+                "CRYPTO",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                1L
+        ))).hasMessage("report name is required");
     }
 
     @Test
@@ -132,6 +207,54 @@ class ReportApplicationServiceTest {
         service.delete(1L, 99L);
 
         verify(reportRepository).delete(1L, 99L);
+    }
+
+    @Test
+    void updateVersionFilesDelegatesToRepository() {
+        when(reportRepository.findVersionById(2L)).thenReturn(Optional.of(version()));
+
+        service.updateVersionFiles(new ReportVersionFilesCommand(2L, 10L, null, null, 13L, 99L));
+
+        verify(reportRepository).updateVersionFiles(2L, 10L, null, null, 13L, 99L);
+    }
+
+    @Test
+    void updateVersionStatusRejectsMissingStatus() {
+        when(reportRepository.findVersionById(2L)).thenReturn(Optional.of(version()));
+
+        assertThatThrownBy(() -> service.updateVersionStatus(2L, "", null, 99L))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("report status is required");
+    }
+
+    @Test
+    void updateReportStatusRejectsInvalidStatus() {
+        when(reportRepository.findById(1L)).thenReturn(Optional.of(report()));
+
+        assertThatThrownBy(() -> service.updateReportStatus(1L, "UNKNOWN", 99L))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("report status is invalid");
+    }
+
+    @Test
+    void updateReportStatusAcceptsKnownStatus() {
+        when(reportRepository.findById(1L)).thenReturn(Optional.of(report()));
+
+        service.updateReportStatus(1L, ReportStatus.COMPLETED, 99L);
+
+        verify(reportRepository).updateStatus(1L, ReportStatus.COMPLETED, 99L);
+    }
+
+    @Test
+    void setCurrentVersionRejectsVersionFromOtherReport() {
+        ReportVersion version = version();
+        version.setReportId(99L);
+        when(reportRepository.findById(1L)).thenReturn(Optional.of(report()));
+        when(reportRepository.findVersionById(2L)).thenReturn(Optional.of(version));
+
+        assertThatThrownBy(() -> service.setCurrentVersion(1L, 2L, 99L))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("report version does not belong to report");
     }
 
     private Report report() {

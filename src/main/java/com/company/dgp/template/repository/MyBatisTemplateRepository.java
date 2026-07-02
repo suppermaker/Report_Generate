@@ -73,4 +73,12 @@ public class MyBatisTemplateRepository implements TemplateRepository {
     public List<TemplateVariable> findVariables(Long templateId) {
         return templateVariableMapper.selectByTemplateId(templateId);
     }
+
+    @Override
+    public List<TemplateVariable> findVariablesByTemplateIds(List<Long> templateIds) {
+        if (templateIds == null || templateIds.isEmpty()) {
+            return List.of();
+        }
+        return templateVariableMapper.selectByTemplateIds(templateIds);
+    }
 }

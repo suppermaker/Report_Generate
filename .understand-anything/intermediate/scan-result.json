@@ -1,0 +1,1069 @@
+{
+    "name":  "ReportGenerate",
+    "description":  "报告生成平台，采用 Java 17、Spring Boot 模块化单体架构，围绕模板、文件、报告版本和异步生成任务组织业务能力，并通过适配层集成 MinIO、Redis、外部 Agent 与知识库服务。 Note: this project has over 100 source files; consider scoping analysis to a subdirectory for faster results.",
+    "languages":  [
+                      "config",
+                      "java",
+                      "json",
+                      "markdown",
+                      "sql",
+                      "unknown",
+                      "xml",
+                      "yaml"
+                  ],
+    "frameworks":  [
+                       "Spring Boot",
+                       "MyBatis",
+                       "Spring Data Redis",
+                       "MinIO",
+                       "Flyway",
+                       "Docker Compose"
+                   ],
+    "files":  [
+                  {
+                      "path":  ".understand-anything/.understandignore",
+                      "language":  "unknown",
+                      "sizeLines":  54,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  ".understand-anything/config.json",
+                      "language":  "json",
+                      "sizeLines":  3,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "AGENTS.md",
+                      "language":  "markdown",
+                      "sizeLines":  165,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "deploy/.env.example",
+                      "language":  "config",
+                      "sizeLines":  19,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "deploy/docker-compose-env.yml",
+                      "language":  "yaml",
+                      "sizeLines":  83,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "deploy/mysql/init/.gitkeep",
+                      "language":  "unknown",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "deploy/mysql/init/01_file_template_schema.sql",
+                      "language":  "sql",
+                      "sizeLines":  65,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "deploy/mysql/init/02_report_schema.sql",
+                      "language":  "sql",
+                      "sizeLines":  58,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "deploy/README.md",
+                      "language":  "markdown",
+                      "sizeLines":  75,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "pom.xml",
+                      "language":  "xml",
+                      "sizeLines":  89,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "README.md",
+                      "language":  "markdown",
+                      "sizeLines":  662,
+                      "fileCategory":  "docs"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/agent/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/audit/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/auth/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/config/MyBatisConfig.java",
+                      "language":  "java",
+                      "sizeLines":  10,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/config/RequestIdFilter.java",
+                      "language":  "java",
+                      "sizeLines":  36,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                      "language":  "java",
+                      "sizeLines":  15,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/exception/GlobalExceptionHandler.java",
+                      "language":  "java",
+                      "sizeLines":  37,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                      "language":  "java",
+                      "sizeLines":  4,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/redis/RedisCacheService.java",
+                      "language":  "java",
+                      "sizeLines":  61,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/redis/RedisKeys.java",
+                      "language":  "java",
+                      "sizeLines":  30,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/redis/RedisLockService.java",
+                      "language":  "java",
+                      "sizeLines":  40,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/redis/RedisQueueService.java",
+                      "language":  "java",
+                      "sizeLines":  50,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/result/ApiResponse.java",
+                      "language":  "java",
+                      "sizeLines":  21,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/result/PageResult.java",
+                      "language":  "java",
+                      "sizeLines":  15,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/common/web/SystemController.java",
+                      "language":  "java",
+                      "sizeLines":  22,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/DgpApplication.java",
+                      "language":  "java",
+                      "sizeLines":  12,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/application/FileApplicationService.java",
+                      "language":  "java",
+                      "sizeLines":  222,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                      "language":  "java",
+                      "sizeLines":  19,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/config/FileUploadProperties.java",
+                      "language":  "java",
+                      "sizeLines":  34,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/controller/FileController.java",
+                      "language":  "java",
+                      "sizeLines":  87,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/domain/FileBizType.java",
+                      "language":  "java",
+                      "sizeLines":  13,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/domain/FileObject.java",
+                      "language":  "java",
+                      "sizeLines":  169,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/domain/FileObjectStatus.java",
+                      "language":  "java",
+                      "sizeLines":  10,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/dto/FileAccessUrlResponse.java",
+                      "language":  "java",
+                      "sizeLines":  11,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                      "language":  "java",
+                      "sizeLines":  36,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java",
+                      "language":  "java",
+                      "sizeLines":  15,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/infra/MinioStorageAdapter.java",
+                      "language":  "java",
+                      "sizeLines":  73,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/infra/MinioStorageProperties.java",
+                      "language":  "java",
+                      "sizeLines":  44,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/infra/StorageAdapter.java",
+                      "language":  "java",
+                      "sizeLines":  14,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/infra/StorageObject.java",
+                      "language":  "java",
+                      "sizeLines":  11,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/mapper/FileObjectMapper.java",
+                      "language":  "java",
+                      "sizeLines":  22,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/repository/FileObjectRepository.java",
+                      "language":  "java",
+                      "sizeLines":  21,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/file/repository/MyBatisFileObjectRepository.java",
+                      "language":  "java",
+                      "sizeLines":  49,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/knowledge/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/orchestrator/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/project/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/render/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/application/ReportApplicationService.java",
+                      "language":  "java",
+                      "sizeLines":  148,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/application/ReportFacade.java",
+                      "language":  "java",
+                      "sizeLines":  25,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/controller/ReportController.java",
+                      "language":  "java",
+                      "sizeLines":  105,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/domain/Report.java",
+                      "language":  "java",
+                      "sizeLines":  133,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/domain/ReportExportFormat.java",
+                      "language":  "java",
+                      "sizeLines":  11,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/domain/ReportStatus.java",
+                      "language":  "java",
+                      "sizeLines":  20,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/domain/ReportVersion.java",
+                      "language":  "java",
+                      "sizeLines":  178,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                      "language":  "java",
+                      "sizeLines":  12,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java",
+                      "language":  "java",
+                      "sizeLines":  7,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java",
+                      "language":  "java",
+                      "sizeLines":  13,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/dto/ReportResponse.java",
+                      "language":  "java",
+                      "sizeLines":  40,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java",
+                      "language":  "java",
+                      "sizeLines":  50,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/mapper/ReportMapper.java",
+                      "language":  "java",
+                      "sizeLines":  24,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/mapper/ReportVersionMapper.java",
+                      "language":  "java",
+                      "sizeLines":  16,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/repository/MyBatisReportRepository.java",
+                      "language":  "java",
+                      "sizeLines":  56,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/report/repository/ReportRepository.java",
+                      "language":  "java",
+                      "sizeLines":  21,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/application/TemplateApplicationService.java",
+                      "language":  "java",
+                      "sizeLines":  271,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/application/TemplateFacade.java",
+                      "language":  "java",
+                      "sizeLines":  32,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/controller/TemplateController.java",
+                      "language":  "java",
+                      "sizeLines":  142,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/domain/Template.java",
+                      "language":  "java",
+                      "sizeLines":  133,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/domain/TemplateStatus.java",
+                      "language":  "java",
+                      "sizeLines":  11,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/domain/TemplateVariable.java",
+                      "language":  "java",
+                      "sizeLines":  124,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java",
+                      "language":  "java",
+                      "sizeLines":  17,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                      "language":  "java",
+                      "sizeLines":  34,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java",
+                      "language":  "java",
+                      "sizeLines":  28,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java",
+                      "language":  "java",
+                      "sizeLines":  27,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/mapper/TemplateMapper.java",
+                      "language":  "java",
+                      "sizeLines":  28,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/mapper/TemplateVariableMapper.java",
+                      "language":  "java",
+                      "sizeLines":  16,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/package-info.java",
+                      "language":  "java",
+                      "sizeLines":  2,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/parser/TemplateVariableParser.java",
+                      "language":  "java",
+                      "sizeLines":  9,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/parser/WordTemplateVariableParser.java",
+                      "language":  "java",
+                      "sizeLines":  105,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/repository/MyBatisTemplateRepository.java",
+                      "language":  "java",
+                      "sizeLines":  76,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/java/com/company/dgp/template/repository/TemplateRepository.java",
+                      "language":  "java",
+                      "sizeLines":  30,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/resources/application.yml",
+                      "language":  "yaml",
+                      "sizeLines":  55,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/main/resources/db/migration/V1__init_schema.sql",
+                      "language":  "sql",
+                      "sizeLines":  221,
+                      "fileCategory":  "data"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/.gitkeep",
+                      "language":  "unknown",
+                      "sizeLines":  1,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/file/FileObjectMapper.xml",
+                      "language":  "xml",
+                      "sizeLines":  82,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/report/ReportMapper.xml",
+                      "language":  "xml",
+                      "sizeLines":  72,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/report/ReportVersionMapper.xml",
+                      "language":  "xml",
+                      "sizeLines":  58,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/template/TemplateMapper.xml",
+                      "language":  "xml",
+                      "sizeLines":  97,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/main/resources/mapper/template/TemplateVariableMapper.xml",
+                      "language":  "xml",
+                      "sizeLines":  48,
+                      "fileCategory":  "config"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/common/redis/RedisCacheServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  23,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/common/redis/RedisLockServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  45,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/common/redis/RedisQueueServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  51,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/DgpApplicationTests.java",
+                      "language":  "java",
+                      "sizeLines":  43,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/file/application/FileApplicationServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  190,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/file/controller/FileControllerTest.java",
+                      "language":  "java",
+                      "sizeLines":  102,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/report/application/ReportApplicationServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  154,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/report/controller/ReportControllerTest.java",
+                      "language":  "java",
+                      "sizeLines":  156,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/report/mapper/ReportMapperXmlTest.java",
+                      "language":  "java",
+                      "sizeLines":  35,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/template/application/TemplateApplicationServiceTest.java",
+                      "language":  "java",
+                      "sizeLines":  295,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/template/controller/TemplateControllerTest.java",
+                      "language":  "java",
+                      "sizeLines":  177,
+                      "fileCategory":  "code"
+                  },
+                  {
+                      "path":  "src/test/java/com/company/dgp/template/parser/WordTemplateVariableParserTest.java",
+                      "language":  "java",
+                      "sizeLines":  79,
+                      "fileCategory":  "code"
+                  }
+              ],
+    "totalFiles":  103,
+    "filteredByIgnore":  0,
+    "estimatedComplexity":  "moderate",
+    "importMap":  {
+                      ".understand-anything/.understandignore":  [
+
+                                                                 ],
+                      ".understand-anything/config.json":  [
+
+                                                           ],
+                      "AGENTS.md":  [
+
+                                    ],
+                      "deploy/.env.example":  [
+
+                                              ],
+                      "deploy/docker-compose-env.yml":  [
+
+                                                        ],
+                      "deploy/mysql/init/.gitkeep":  [
+
+                                                     ],
+                      "deploy/mysql/init/01_file_template_schema.sql":  [
+
+                                                                        ],
+                      "deploy/mysql/init/02_report_schema.sql":  [
+
+                                                                 ],
+                      "deploy/README.md":  [
+
+                                           ],
+                      "pom.xml":  [
+
+                                  ],
+                      "README.md":  [
+
+                                    ],
+                      "src/main/java/com/company/dgp/agent/package-info.java":  [
+
+                                                                                ],
+                      "src/main/java/com/company/dgp/audit/package-info.java":  [
+
+                                                                                ],
+                      "src/main/java/com/company/dgp/auth/package-info.java":  [
+
+                                                                               ],
+                      "src/main/java/com/company/dgp/common/config/MyBatisConfig.java":  [
+                                                                                             "src/main/java/com/company/dgp/common/mapper/DgpMapper.java"
+                                                                                         ],
+                      "src/main/java/com/company/dgp/common/config/RequestIdFilter.java":  [
+
+                                                                                           ],
+                      "src/main/java/com/company/dgp/common/exception/BusinessException.java":  [
+
+                                                                                                ],
+                      "src/main/java/com/company/dgp/common/exception/GlobalExceptionHandler.java":  [
+                                                                                                         "src/main/java/com/company/dgp/common/result/ApiResponse.java"
+                                                                                                     ],
+                      "src/main/java/com/company/dgp/common/mapper/DgpMapper.java":  [
+
+                                                                                     ],
+                      "src/main/java/com/company/dgp/common/redis/RedisCacheService.java":  [
+
+                                                                                            ],
+                      "src/main/java/com/company/dgp/common/redis/RedisKeys.java":  [
+
+                                                                                    ],
+                      "src/main/java/com/company/dgp/common/redis/RedisLockService.java":  [
+
+                                                                                           ],
+                      "src/main/java/com/company/dgp/common/redis/RedisQueueService.java":  [
+
+                                                                                            ],
+                      "src/main/java/com/company/dgp/common/result/ApiResponse.java":  [
+
+                                                                                       ],
+                      "src/main/java/com/company/dgp/common/result/PageResult.java":  [
+
+                                                                                      ],
+                      "src/main/java/com/company/dgp/common/web/SystemController.java":  [
+                                                                                             "src/main/java/com/company/dgp/common/result/ApiResponse.java"
+                                                                                         ],
+                      "src/main/java/com/company/dgp/DgpApplication.java":  [
+
+                                                                            ],
+                      "src/main/java/com/company/dgp/file/application/FileApplicationService.java":  [
+                                                                                                         "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                                                                                                         "src/main/java/com/company/dgp/file/config/FileUploadProperties.java",
+                                                                                                         "src/main/java/com/company/dgp/file/domain/FileBizType.java",
+                                                                                                         "src/main/java/com/company/dgp/file/domain/FileObject.java",
+                                                                                                         "src/main/java/com/company/dgp/file/domain/FileObjectStatus.java",
+                                                                                                         "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                                         "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java",
+                                                                                                         "src/main/java/com/company/dgp/file/infra/StorageAdapter.java",
+                                                                                                         "src/main/java/com/company/dgp/file/infra/StorageObject.java",
+                                                                                                         "src/main/java/com/company/dgp/file/repository/FileObjectRepository.java"
+                                                                                                     ],
+                      "src/main/java/com/company/dgp/file/application/FileFacade.java":  [
+                                                                                             "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                             "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java"
+                                                                                         ],
+                      "src/main/java/com/company/dgp/file/config/FileUploadProperties.java":  [
+
+                                                                                              ],
+                      "src/main/java/com/company/dgp/file/controller/FileController.java":  [
+                                                                                                "src/main/java/com/company/dgp/common/result/ApiResponse.java",
+                                                                                                "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                "src/main/java/com/company/dgp/file/dto/FileAccessUrlResponse.java",
+                                                                                                "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                                "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java"
+                                                                                            ],
+                      "src/main/java/com/company/dgp/file/domain/FileBizType.java":  [
+
+                                                                                     ],
+                      "src/main/java/com/company/dgp/file/domain/FileObject.java":  [
+
+                                                                                    ],
+                      "src/main/java/com/company/dgp/file/domain/FileObjectStatus.java":  [
+
+                                                                                          ],
+                      "src/main/java/com/company/dgp/file/dto/FileAccessUrlResponse.java":  [
+
+                                                                                            ],
+                      "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java":  [
+                                                                                             "src/main/java/com/company/dgp/file/domain/FileObject.java"
+                                                                                         ],
+                      "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java":  [
+
+                                                                                        ],
+                      "src/main/java/com/company/dgp/file/infra/MinioStorageAdapter.java":  [
+                                                                                                "src/main/java/com/company/dgp/common/exception/BusinessException.java"
+                                                                                            ],
+                      "src/main/java/com/company/dgp/file/infra/MinioStorageProperties.java":  [
+
+                                                                                               ],
+                      "src/main/java/com/company/dgp/file/infra/StorageAdapter.java":  [
+
+                                                                                       ],
+                      "src/main/java/com/company/dgp/file/infra/StorageObject.java":  [
+
+                                                                                      ],
+                      "src/main/java/com/company/dgp/file/mapper/FileObjectMapper.java":  [
+                                                                                              "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                                                                                              "src/main/java/com/company/dgp/file/domain/FileObject.java"
+                                                                                          ],
+                      "src/main/java/com/company/dgp/file/package-info.java":  [
+
+                                                                               ],
+                      "src/main/java/com/company/dgp/file/repository/FileObjectRepository.java":  [
+                                                                                                      "src/main/java/com/company/dgp/file/domain/FileObject.java"
+                                                                                                  ],
+                      "src/main/java/com/company/dgp/file/repository/MyBatisFileObjectRepository.java":  [
+                                                                                                             "src/main/java/com/company/dgp/file/domain/FileObject.java",
+                                                                                                             "src/main/java/com/company/dgp/file/mapper/FileObjectMapper.java"
+                                                                                                         ],
+                      "src/main/java/com/company/dgp/knowledge/package-info.java":  [
+
+                                                                                    ],
+                      "src/main/java/com/company/dgp/orchestrator/package-info.java":  [
+
+                                                                                       ],
+                      "src/main/java/com/company/dgp/project/package-info.java":  [
+
+                                                                                  ],
+                      "src/main/java/com/company/dgp/render/package-info.java":  [
+
+                                                                                 ],
+                      "src/main/java/com/company/dgp/report/application/ReportApplicationService.java":  [
+                                                                                                             "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                                                                                                             "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                             "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                             "src/main/java/com/company/dgp/report/domain/Report.java",
+                                                                                                             "src/main/java/com/company/dgp/report/domain/ReportExportFormat.java",
+                                                                                                             "src/main/java/com/company/dgp/report/domain/ReportVersion.java",
+                                                                                                             "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                                                                                                             "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java",
+                                                                                                             "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java",
+                                                                                                             "src/main/java/com/company/dgp/report/dto/ReportResponse.java",
+                                                                                                             "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java",
+                                                                                                             "src/main/java/com/company/dgp/report/repository/ReportRepository.java"
+                                                                                                         ],
+                      "src/main/java/com/company/dgp/report/application/ReportFacade.java":  [
+                                                                                                 "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java",
+                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java",
+                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportResponse.java",
+                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java"
+                                                                                             ],
+                      "src/main/java/com/company/dgp/report/controller/ReportController.java":  [
+                                                                                                    "src/main/java/com/company/dgp/common/result/ApiResponse.java",
+                                                                                                    "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                    "src/main/java/com/company/dgp/report/application/ReportFacade.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportResponse.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java"
+                                                                                                ],
+                      "src/main/java/com/company/dgp/report/domain/Report.java":  [
+
+                                                                                  ],
+                      "src/main/java/com/company/dgp/report/domain/ReportExportFormat.java":  [
+
+                                                                                              ],
+                      "src/main/java/com/company/dgp/report/domain/ReportStatus.java":  [
+
+                                                                                        ],
+                      "src/main/java/com/company/dgp/report/domain/ReportVersion.java":  [
+
+                                                                                         ],
+                      "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java":  [
+
+                                                                                                ],
+                      "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java":  [
+
+                                                                                             ],
+                      "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java":  [
+
+                                                                                           ],
+                      "src/main/java/com/company/dgp/report/dto/ReportResponse.java":  [
+                                                                                           "src/main/java/com/company/dgp/report/domain/Report.java"
+                                                                                       ],
+                      "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java":  [
+                                                                                                  "src/main/java/com/company/dgp/report/domain/ReportVersion.java"
+                                                                                              ],
+                      "src/main/java/com/company/dgp/report/mapper/ReportMapper.java":  [
+                                                                                            "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                                                                                            "src/main/java/com/company/dgp/report/domain/Report.java"
+                                                                                        ],
+                      "src/main/java/com/company/dgp/report/mapper/ReportVersionMapper.java":  [
+                                                                                                   "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                                                                                                   "src/main/java/com/company/dgp/report/domain/ReportVersion.java"
+                                                                                               ],
+                      "src/main/java/com/company/dgp/report/package-info.java":  [
+
+                                                                                 ],
+                      "src/main/java/com/company/dgp/report/repository/MyBatisReportRepository.java":  [
+                                                                                                           "src/main/java/com/company/dgp/report/domain/Report.java",
+                                                                                                           "src/main/java/com/company/dgp/report/domain/ReportVersion.java",
+                                                                                                           "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java",
+                                                                                                           "src/main/java/com/company/dgp/report/mapper/ReportMapper.java",
+                                                                                                           "src/main/java/com/company/dgp/report/mapper/ReportVersionMapper.java"
+                                                                                                       ],
+                      "src/main/java/com/company/dgp/report/repository/ReportRepository.java":  [
+                                                                                                    "src/main/java/com/company/dgp/report/domain/Report.java",
+                                                                                                    "src/main/java/com/company/dgp/report/domain/ReportVersion.java",
+                                                                                                    "src/main/java/com/company/dgp/report/dto/ReportQueryRequest.java"
+                                                                                                ],
+                      "src/main/java/com/company/dgp/template/application/TemplateApplicationService.java":  [
+                                                                                                                 "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                                                                                                                 "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                                 "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                                 "src/main/java/com/company/dgp/file/domain/FileBizType.java",
+                                                                                                                 "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                                                 "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/domain/Template.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/domain/TemplateStatus.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/domain/TemplateVariable.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/parser/TemplateVariableParser.java",
+                                                                                                                 "src/main/java/com/company/dgp/template/repository/TemplateRepository.java"
+                                                                                                             ],
+                      "src/main/java/com/company/dgp/template/application/TemplateFacade.java":  [
+                                                                                                     "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java",
+                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java",
+                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java"
+                                                                                                 ],
+                      "src/main/java/com/company/dgp/template/controller/TemplateController.java":  [
+                                                                                                        "src/main/java/com/company/dgp/common/result/ApiResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                        "src/main/java/com/company/dgp/template/application/TemplateFacade.java",
+                                                                                                        "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java",
+                                                                                                        "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java"
+                                                                                                    ],
+                      "src/main/java/com/company/dgp/template/domain/Template.java":  [
+
+                                                                                      ],
+                      "src/main/java/com/company/dgp/template/domain/TemplateStatus.java":  [
+
+                                                                                            ],
+                      "src/main/java/com/company/dgp/template/domain/TemplateVariable.java":  [
+
+                                                                                              ],
+                      "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java":  [
+
+                                                                                                ],
+                      "src/main/java/com/company/dgp/template/dto/TemplateResponse.java":  [
+                                                                                               "src/main/java/com/company/dgp/template/domain/Template.java"
+                                                                                           ],
+                      "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java":  [
+                                                                                                       "src/main/java/com/company/dgp/template/domain/TemplateVariable.java"
+                                                                                                   ],
+                      "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java":  [
+
+                                                                                                        ],
+                      "src/main/java/com/company/dgp/template/mapper/TemplateMapper.java":  [
+                                                                                                "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                                                                                                "src/main/java/com/company/dgp/template/domain/Template.java"
+                                                                                            ],
+                      "src/main/java/com/company/dgp/template/mapper/TemplateVariableMapper.java":  [
+                                                                                                        "src/main/java/com/company/dgp/common/mapper/DgpMapper.java",
+                                                                                                        "src/main/java/com/company/dgp/template/domain/TemplateVariable.java"
+                                                                                                    ],
+                      "src/main/java/com/company/dgp/template/package-info.java":  [
+
+                                                                                   ],
+                      "src/main/java/com/company/dgp/template/parser/TemplateVariableParser.java":  [
+
+                                                                                                    ],
+                      "src/main/java/com/company/dgp/template/parser/WordTemplateVariableParser.java":  [
+                                                                                                            "src/main/java/com/company/dgp/common/exception/BusinessException.java"
+                                                                                                        ],
+                      "src/main/java/com/company/dgp/template/repository/MyBatisTemplateRepository.java":  [
+                                                                                                               "src/main/java/com/company/dgp/template/domain/Template.java",
+                                                                                                               "src/main/java/com/company/dgp/template/domain/TemplateVariable.java",
+                                                                                                               "src/main/java/com/company/dgp/template/mapper/TemplateMapper.java",
+                                                                                                               "src/main/java/com/company/dgp/template/mapper/TemplateVariableMapper.java"
+                                                                                                           ],
+                      "src/main/java/com/company/dgp/template/repository/TemplateRepository.java":  [
+                                                                                                        "src/main/java/com/company/dgp/template/domain/Template.java",
+                                                                                                        "src/main/java/com/company/dgp/template/domain/TemplateVariable.java"
+                                                                                                    ],
+                      "src/main/resources/application.yml":  [
+
+                                                             ],
+                      "src/main/resources/db/migration/V1__init_schema.sql":  [
+
+                                                                              ],
+                      "src/main/resources/mapper/.gitkeep":  [
+
+                                                             ],
+                      "src/main/resources/mapper/file/FileObjectMapper.xml":  [
+
+                                                                              ],
+                      "src/main/resources/mapper/report/ReportMapper.xml":  [
+
+                                                                            ],
+                      "src/main/resources/mapper/report/ReportVersionMapper.xml":  [
+
+                                                                                   ],
+                      "src/main/resources/mapper/template/TemplateMapper.xml":  [
+
+                                                                                ],
+                      "src/main/resources/mapper/template/TemplateVariableMapper.xml":  [
+
+                                                                                        ],
+                      "src/test/java/com/company/dgp/common/redis/RedisCacheServiceTest.java":  [
+
+                                                                                                ],
+                      "src/test/java/com/company/dgp/common/redis/RedisLockServiceTest.java":  [
+
+                                                                                               ],
+                      "src/test/java/com/company/dgp/common/redis/RedisQueueServiceTest.java":  [
+
+                                                                                                ],
+                      "src/test/java/com/company/dgp/DgpApplicationTests.java":  [
+                                                                                     "src/main/java/com/company/dgp/file/infra/StorageAdapter.java",
+                                                                                     "src/main/java/com/company/dgp/file/mapper/FileObjectMapper.java",
+                                                                                     "src/main/java/com/company/dgp/report/mapper/ReportMapper.java",
+                                                                                     "src/main/java/com/company/dgp/report/mapper/ReportVersionMapper.java",
+                                                                                     "src/main/java/com/company/dgp/template/mapper/TemplateMapper.java",
+                                                                                     "src/main/java/com/company/dgp/template/mapper/TemplateVariableMapper.java"
+                                                                                 ],
+                      "src/test/java/com/company/dgp/file/application/FileApplicationServiceTest.java":  [
+                                                                                                             "src/main/java/com/company/dgp/file/config/FileUploadProperties.java",
+                                                                                                             "src/main/java/com/company/dgp/file/domain/FileObject.java",
+                                                                                                             "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                                             "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java",
+                                                                                                             "src/main/java/com/company/dgp/file/infra/StorageAdapter.java",
+                                                                                                             "src/main/java/com/company/dgp/file/infra/StorageObject.java",
+                                                                                                             "src/main/java/com/company/dgp/file/repository/FileObjectRepository.java"
+                                                                                                         ],
+                      "src/test/java/com/company/dgp/file/controller/FileControllerTest.java":  [
+                                                                                                    "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                    "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java"
+                                                                                                ],
+                      "src/test/java/com/company/dgp/report/application/ReportApplicationServiceTest.java":  [
+                                                                                                                 "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                                                                                                                 "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                                 "src/main/java/com/company/dgp/report/domain/Report.java",
+                                                                                                                 "src/main/java/com/company/dgp/report/domain/ReportVersion.java",
+                                                                                                                 "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                                                                                                                 "src/main/java/com/company/dgp/report/repository/ReportRepository.java"
+                                                                                                             ],
+                      "src/test/java/com/company/dgp/report/controller/ReportControllerTest.java":  [
+                                                                                                        "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                        "src/main/java/com/company/dgp/report/application/ReportFacade.java",
+                                                                                                        "src/main/java/com/company/dgp/report/dto/ReportAccessUrlResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/report/dto/ReportDetailResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/report/dto/ReportResponse.java",
+                                                                                                        "src/main/java/com/company/dgp/report/dto/ReportVersionResponse.java"
+                                                                                                    ],
+                      "src/test/java/com/company/dgp/report/mapper/ReportMapperXmlTest.java":  [
+
+                                                                                               ],
+                      "src/test/java/com/company/dgp/template/application/TemplateApplicationServiceTest.java":  [
+                                                                                                                     "src/main/java/com/company/dgp/common/exception/BusinessException.java",
+                                                                                                                     "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                                     "src/main/java/com/company/dgp/file/application/FileFacade.java",
+                                                                                                                     "src/main/java/com/company/dgp/file/dto/FileObjectResponse.java",
+                                                                                                                     "src/main/java/com/company/dgp/file/dto/FileUploadCommand.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/domain/Template.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/domain/TemplateStatus.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateCreateCommand.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/dto/TemplateVariableUpdateRequest.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/parser/TemplateVariableParser.java",
+                                                                                                                     "src/main/java/com/company/dgp/template/repository/TemplateRepository.java"
+                                                                                                                 ],
+                      "src/test/java/com/company/dgp/template/controller/TemplateControllerTest.java":  [
+                                                                                                            "src/main/java/com/company/dgp/common/result/PageResult.java",
+                                                                                                            "src/main/java/com/company/dgp/template/application/TemplateFacade.java",
+                                                                                                            "src/main/java/com/company/dgp/template/dto/TemplateResponse.java",
+                                                                                                            "src/main/java/com/company/dgp/template/dto/TemplateVariableResponse.java"
+                                                                                                        ],
+                      "src/test/java/com/company/dgp/template/parser/WordTemplateVariableParserTest.java":  [
+                                                                                                                "src/main/java/com/company/dgp/common/exception/BusinessException.java"
+                                                                                                            ]
+                  }
+}

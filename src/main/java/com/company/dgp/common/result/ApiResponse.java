@@ -1,5 +1,5 @@
 package com.company.dgp.common.result;
-
+// 统一接口响应格式
 public record ApiResponse<T>(
         int code,
         String message,

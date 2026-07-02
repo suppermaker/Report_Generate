@@ -27,4 +27,6 @@ public interface TemplateRepository {
     void deleteVariables(Long templateId);
 
     List<TemplateVariable> findVariables(Long templateId);
+
+    List<TemplateVariable> findVariablesByTemplateIds(List<Long> templateIds);
 }

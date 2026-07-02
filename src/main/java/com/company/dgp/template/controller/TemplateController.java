@@ -3,6 +3,7 @@ package com.company.dgp.template.controller;
 import com.company.dgp.common.result.ApiResponse;
 import com.company.dgp.common.result.PageResult;
 import com.company.dgp.template.application.TemplateFacade;
+import com.company.dgp.template.dto.TemplateAccessUrlResponse;
 import com.company.dgp.template.dto.TemplateCreateCommand;
 import com.company.dgp.template.dto.TemplateResponse;
 import com.company.dgp.template.dto.TemplateVariableUpdateRequest;
@@ -25,9 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.Map;
 
 @Validated
 @RestController
@@ -107,19 +106,16 @@ public class TemplateController {
     }
 
     @GetMapping("/{templateId}/download-url")
-    public ApiResponse<Map<String, Object>> downloadUrl(
+    public ApiResponse<TemplateAccessUrlResponse> downloadUrl(
             @PathVariable Long templateId,
             @RequestParam(value = "expireSeconds", defaultValue = "600") @Min(1) @Max(3600) Integer expireSeconds,
             HttpServletRequest request
     ) {
         int normalizedExpireSeconds = expireSeconds == null ? 600 : expireSeconds;
-        String url = templateFacade.generateDownloadUrl(templateId, normalizedExpireSeconds);
-        return ApiResponse.success(Map.of(
-                "url", url,
-                "expireSeconds", normalizedExpireSeconds,
-                "usage", "DOWNLOAD",
-                "expireAt", OffsetDateTime.now().plusSeconds(normalizedExpireSeconds).toString()
-        ), request.getRequestId());
+        return ApiResponse.success(
+                templateFacade.generateDownloadUrl(templateId, normalizedExpireSeconds),
+                request.getRequestId()
+        );
     }
 
     @PostMapping("/{templateId}/enable")

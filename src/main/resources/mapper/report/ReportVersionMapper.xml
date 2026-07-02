@@ -33,6 +33,34 @@
         created_by, updated_by, created_at, updated_at, deleted
     </sql>
 
+    <insert id="insert" parameterType="com.company.dgp.report.domain.ReportVersion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO report_version
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            report_id, version_no, status,
+            <if test="generateTaskId != null">generate_task_id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="templateId != null">template_id,</if>
+            template_version_no, generate_params_json,
+            <if test="wordFileId != null">word_file_id,</if>
+            <if test="pdfFileId != null">pdf_file_id,</if>
+            <if test="markdownFileId != null">markdown_file_id,</if>
+            <if test="previewFileId != null">preview_file_id,</if>
+            failure_reason, created_by, updated_by, deleted
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            #{reportId}, #{versionNo}, #{status},
+            <if test="generateTaskId != null">#{generateTaskId},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="templateId != null">#{templateId},</if>
+            #{templateVersionNo}, #{generateParamsJson},
+            <if test="wordFileId != null">#{wordFileId},</if>
+            <if test="pdfFileId != null">#{pdfFileId},</if>
+            <if test="markdownFileId != null">#{markdownFileId},</if>
+            <if test="previewFileId != null">#{previewFileId},</if>
+            #{failureReason}, #{createdBy}, #{updatedBy}, 0
+        </trim>
+    </insert>
+
     <select id="selectById" resultMap="ReportVersionResultMap">
         SELECT <include refid="BaseColumns"/>
         FROM report_version
@@ -46,6 +74,26 @@
           AND deleted = 0
         ORDER BY created_at DESC, id DESC
     </select>
+
+    <update id="updateStatus">
+        UPDATE report_version
+        SET status = #{status},
+            failure_reason = #{failureReason},
+            updated_by = #{updatedBy}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="updateFiles">
+        UPDATE report_version
+        <set>
+            <if test="wordFileId != null">word_file_id = #{wordFileId},</if>
+            <if test="pdfFileId != null">pdf_file_id = #{pdfFileId},</if>
+            <if test="markdownFileId != null">markdown_file_id = #{markdownFileId},</if>
+            <if test="previewFileId != null">preview_file_id = #{previewFileId},</if>
+            updated_by = #{updatedBy}
+        </set>
+        WHERE id = #{id} AND deleted = 0
+    </update>
 
     <update id="logicalDeleteByReportId">
         UPDATE report_version

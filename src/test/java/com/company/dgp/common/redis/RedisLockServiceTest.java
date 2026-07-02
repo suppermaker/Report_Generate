@@ -42,4 +42,18 @@ class RedisLockServiceTest {
 
         assertThat(lockService.unlock("task:1", "other")).isFalse();
     }
+
+    @Test
+    void tryLockReturnsFalseWhenRedisSetIfAbsentFails() {
+        StringRedisTemplate redisTemplate = mock(StringRedisTemplate.class);
+        @SuppressWarnings("unchecked")
+        ValueOperations<String, String> valueOperations = mock(ValueOperations.class);
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(valueOperations.setIfAbsent(eq(RedisKeys.lock("task:1")), eq("v1"), eq(Duration.ofSeconds(5))))
+                .thenReturn(false);
+
+        RedisLockService lockService = new RedisLockService(redisTemplate);
+
+        assertThat(lockService.tryLock("task:1", "v1", Duration.ofSeconds(5))).isFalse();
+    }
 }

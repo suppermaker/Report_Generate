@@ -12,5 +12,7 @@ public interface TemplateVariableMapper extends DgpMapper {
 
     List<TemplateVariable> selectByTemplateId(@Param("templateId") Long templateId);
 
+    List<TemplateVariable> selectByTemplateIds(@Param("templateIds") List<Long> templateIds);
+
     int logicalDeleteByTemplateId(@Param("templateId") Long templateId);
 }

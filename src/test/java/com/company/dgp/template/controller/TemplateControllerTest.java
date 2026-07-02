@@ -2,6 +2,7 @@ package com.company.dgp.template.controller;
 
 import com.company.dgp.common.result.PageResult;
 import com.company.dgp.template.application.TemplateFacade;
+import com.company.dgp.template.dto.TemplateAccessUrlResponse;
 import com.company.dgp.template.dto.TemplateResponse;
 import com.company.dgp.template.dto.TemplateVariableResponse;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
+import java.time.OffsetDateTime;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -116,7 +118,13 @@ class TemplateControllerTest {
 
     @Test
     void downloadUrlReturnsUrl() throws Exception {
-        when(templateFacade.generateDownloadUrl(20L, 600)).thenReturn("http://signed-url");
+        when(templateFacade.generateDownloadUrl(20L, 600))
+                .thenReturn(new TemplateAccessUrlResponse(
+                        "http://signed-url",
+                        600,
+                        "DOWNLOAD",
+                        OffsetDateTime.parse("2026-07-02T10:00:00+08:00")
+                ));
 
         mockMvc.perform(get("/api/templates/20/download-url"))
                 .andExpect(status().isOk())

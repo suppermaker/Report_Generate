@@ -17,11 +17,17 @@ class ReportMapperXmlTest {
         parseMapper(configuration, "mapper/report/ReportMapper.xml");
         parseMapper(configuration, "mapper/report/ReportVersionMapper.xml");
 
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.insert")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.selectById")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.selectByCondition")).isTrue();
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.updateCurrentVersion")).isTrue();
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.updateStatus")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportMapper.logicalDelete")).isTrue();
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.insert")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.selectById")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.selectByReportId")).isTrue();
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.updateStatus")).isTrue();
+        assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.updateFiles")).isTrue();
         assertThat(configuration.hasStatement("com.company.dgp.report.mapper.ReportVersionMapper.logicalDeleteByReportId")).isTrue();
     }
 

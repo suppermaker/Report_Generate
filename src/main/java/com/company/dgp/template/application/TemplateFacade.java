@@ -1,6 +1,7 @@
 package com.company.dgp.template.application;
 
 import com.company.dgp.common.result.PageResult;
+import com.company.dgp.template.dto.TemplateAccessUrlResponse;
 import com.company.dgp.template.dto.TemplateCreateCommand;
 import com.company.dgp.template.dto.TemplateResponse;
 import com.company.dgp.template.dto.TemplateVariableUpdateRequest;
@@ -22,7 +23,7 @@ public interface TemplateFacade {
 
     List<TemplateVariableResponse> updateVariables(Long templateId, TemplateVariableUpdateRequest request);
 
-    String generateDownloadUrl(Long templateId, int expireSeconds);
+    TemplateAccessUrlResponse generateDownloadUrl(Long templateId, int expireSeconds);
 
     void enable(Long templateId, Long updatedBy);
 
